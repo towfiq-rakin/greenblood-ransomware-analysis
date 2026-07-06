@@ -1,0 +1,17 @@
+# Malware sample (hash-locked)
+12bba7161d07efcb1b14d30054901ac9ffe5202972437b0c47c88d71e45c7176.exe
+
+# Ghidra project files (generated, user-specific)
+*.gpr
+*.gar
+*.rep
+*.lock
+*.db
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/

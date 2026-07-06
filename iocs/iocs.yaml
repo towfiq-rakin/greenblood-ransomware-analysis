@@ -1,0 +1,54 @@
+# Green Blood Ransomware — Indicators of Compromise
+# SHA256: 12bba7161d07efcb1b14d30054901ac9ffe5202972437b0c47c88d71e45c7176
+# Generated: July 2026
+
+sample:
+  sha256: "12bba7161d07efcb1b14d30054901ac9ffe5202972437b0c47c88d71e45c7176"
+  md5: "e760729dcee518659d9510ae1705db51"
+  format: "PE32+ executable (console) x86-64"
+  language: "Go"
+  sections: 15
+  source_path_leaked: "/root/victims/ransom/daf/enc.go"
+
+filesystem:
+  encrypted_extension: ".tgbg"
+  ransom_note_desktop: "!!!READ_ME_TO_RECOVER_FILES!!!.txt"
+  ransom_note_directories: "READ_ME_TO_RECOVER_FILES.txt"
+  self_delete_script: "cleanup_greenblood.bat"
+
+mutex:
+  - "Global\\GREENBLOOD_ENCRYPTOR_MUTEX_2A3B4C5D"
+
+network:
+  c2_onion: "scbrksw5fgjtujc2ah42roo6bij2unr2tggfcynpbql5a7yp3s22taid.onion"
+  c2_port: 8000
+  protocol: "HTTP over Tor"
+
+email:
+  primary: "thegreenblood@proton.me"
+  backup: "thegreenblood@onionmail.org"
+  subject_line: "DAF-SN-1258745612548523 - PAYMENT INQUIRY"
+
+commands:
+  - "vssadmin delete shadows /all /quiet"
+  - "wbadmin delete catalog -quiet"
+  - "bcdedit /set {default} recoveryenabled no"
+  - "bcdedit /set {default} bootstatuspolicy ignoreallfailures"
+  - "wmic shadowcopy delete"
+  - "reg add \"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows Defender\\Real-Time Protection\" /v DisableRealtimeMonitoring /t REG_DWORD /d 1 /f"
+  - "netsh advfirewall set allprofiles state off"
+
+crypto:
+  algorithm: "AES-256-CTR"
+  key_size: 256  # bits
+  iv_size: 128   # bits
+  iv_generation: "per-file, crypto/rand (CSPRNG)"
+  library: "crypto/internal/fips140/aes (Go FIPS 140-3 module)"
+
+yara_hints:
+  - "$mutex = \"GREENBLOOD_ENCRYPTOR_MUTEX\""
+  - "$ext = \".tgbg\""
+  - "$ransom = \"!!!READ_ME_TO_RECOVER_FILES!!!.txt\""
+  - "$contact = \"thegreenblood@proton.me\""
+  - "$serial = \"DAF-SN-1258745612548523\""
+  - "$onion = \"scbrksw5fgjtujc2ah42roo6bij2unr2tggfcynpbql5a7yp3s22taid.onion\""
