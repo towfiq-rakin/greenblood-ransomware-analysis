@@ -90,7 +90,7 @@ fingerprint := hostname + "||" +
 machineID := hex(first32Bytes(fingerprint))
 ```
 
-![[NewKeyManager.png]]
+![](./assets/NewKeyManager.png)
 
 ---
 
@@ -150,9 +150,9 @@ os.Rename(original+".tmp", original+".tgbg")
 os.Remove(original+".bak")
 ```
 
-Skips files that are two large. `0xC80000000 = 53,687,091,200 bytes = exactly 50 GB.`
+Skips files that are too large. `0xC80000000 = 53,687,091,200 bytes = exactly 50 GB.`
 
-![[large-size.png]]
+![](./assets/large-size.png)
 
 
 > [!warning] CTR, not CBC
@@ -224,7 +224,7 @@ flowchart LR
 | 7 | `netsh advfirewall state off` | Windows Firewall |
 
 Decompiled view of the commands:  
-![[disableRecovery.png]]
+![](./assets/disableRecovery.png)
 
 > [!warning] Ordering Bug
 > Defender is disabled at step 6 — **after encryption finishes**. If Defender was going to catch the encryption, it already did in Phase 2. This should have run first.
@@ -237,7 +237,7 @@ Decompiled view of the commands:
 
 A ransom note is written to the desktop as `!!!READ_ME_TO_RECOVER_FILES!!!.txt` and also placed in every directory that was traversed during encryption as `READ_ME_TO_RECOVER_FILES.txt`. The note includes the victim's recovery token, machine ID, the attacker's email addresses, and the all-important deadline: payment within 7 days, key destroyed after 21 days. It also lists every recovery method the victim might attempt and warns that each will cause permanent data loss — a deliberate psychological tactic to discourage experimentation.
 
-![[readmetorecover.png]]
+![](./assets/readmetorecover.png)
 
 ### Self-Delete
 
@@ -285,7 +285,7 @@ struct KeyManager {
 };
 ```
 
-![[datastructure.png]]
+![](./assets/datastructure.png)
 
 ---
 
